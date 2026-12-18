@@ -52,10 +52,10 @@ Release checks on Linux with Python 3.12 and PostgreSQL 16.2 passed 35 Pytest ca
 ## Screenshots
 
 ### Homepage
-![Meridian homepage](screenshots/homepage.png)
+![Meridian homepage](screenshots/homepage.webp)
 
 ### Personalized recommendations
-![Personalized recommendations](screenshots/recommendations.png)
+![Personalized recommendations](screenshots/recommendations.webp)
 
 ### Admin dashboard
-![Admin dashboard](screenshots/admin-dashboard.png)
+![Admin dashboard](screenshots/admin-dashboard.webp)
