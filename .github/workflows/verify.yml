@@ -1,0 +1,41 @@
+name: Meridian verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      MERIDIAN_TEST_URL: postgresql://meridian_ci:local_ci_only@127.0.0.1:5432/meridian_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Start isolated PostgreSQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql
+          sudo systemctl start postgresql
+          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "create role meridian_ci login password 'local_ci_only'"
+          sudo -u postgres createdb --owner=meridian_ci meridian_test
+      - run: python -m pip install -r dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/check.py
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pip-audit bandit
+      - run: bandit -r meridian -ll
+      - run: npm --prefix web audit --audit-level=high
+        if: always()
+      - run: pip-audit -r requirements.txt
+        if: always()

@@ -1,0 +1,11 @@
+[Unit]
+Description=Evaluate Meridian training candidate
+After=network-online.target
+[Service]
+Type=oneshot
+User=meridian
+WorkingDirectory=/opt/meridian
+EnvironmentFile=/etc/meridian.env
+ExecStart=/opt/meridian/.venv/bin/python -m meridian.registry stage
+NoNewPrivileges=true
+UMask=0077

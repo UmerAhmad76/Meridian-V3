@@ -1,0 +1,20 @@
+MERIDIAN V3  |  Windows quick start
+
+The project root (one folder above this guide) contains the upgraded project and its built frontend.
+No separate upgrade script, Docker or Supabase is needed.
+
+1. Extract all files to a new folder such as C:\Projects\Meridian-V3.
+2. Install Python 3.12 x64 with the Python launcher and start PostgreSQL 16.
+3. In pgAdmin, create an empty UTF-8 database named meridian_v3.
+4. Run setup.cmd. Enter the database port, database name, role and password.
+   First setup downloads Python dependencies, including PyTorch CPU.
+   Choose Y to seed and train on sample data in an empty database.
+   Choose Y to create your admin account. Save your login details privately.
+5. Run start.cmd. Leave the API and worker windows open.
+   Visit http://127.0.0.1:8000. Register another account to try member features.
+
+For an existing V2 database, back it up, restore a copy and follow README.md.
+Do not seed an existing catalog. Do not overwrite your old .env file.
+Email sending is optional locally and needs SMTP settings.
+For optional tests, see README.md for Node.js and meridian_test setup.
+Never share your generated .env file, recovery codes or database credentials.

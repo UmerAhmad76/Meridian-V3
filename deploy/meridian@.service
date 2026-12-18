@@ -1,0 +1,17 @@
+[Unit]
+Description=Meridian %i
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=meridian
+WorkingDirectory=/opt/meridian
+EnvironmentFile=/etc/meridian.env
+ExecStart=/opt/meridian/.venv/bin/python manage.py %i
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+UMask=0077
+[Install]
+WantedBy=multi-user.target

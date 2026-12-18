@@ -1,0 +1,7 @@
+[Unit]
+Description=Weekly Meridian training candidate
+[Timer]
+OnCalendar=Sun *-*-* 02:00:00
+Persistent=true
+[Install]
+WantedBy=timers.target

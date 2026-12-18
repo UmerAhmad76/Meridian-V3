@@ -1,0 +1,19 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.3.5
+fastapi==0.141.1
+pydantic==2.13.4
+psycopg[binary,pool]==3.3.10
+psycopg-pool==3.3.4
+python-dotenv==1.2.2
+uvicorn==0.52.1
+SQLAlchemy==2.1.10
+alembic==1.20.1
+email-validator==2.4.0
+argon2-cffi==25.1.0
+PyJWT==2.13.0
+torch==2.16.0+cpu
+faiss-cpu==1.16.1
+mlflow-skinny==3.18.1
+
+cryptography>=45,<52
+pyotp>=2.9,<3
