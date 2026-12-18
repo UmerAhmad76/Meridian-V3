@@ -48,3 +48,14 @@ Use deploy/nginx.conf inside your own HTTPS virtual host, configure TRUSTED_PROX
 ## Scope
 
 Release checks on Linux with Python 3.12 and PostgreSQL 16.2 passed 35 Pytest cases (81% overall statement coverage), Chromium workflow, TypeScript/Vite production build, Ruff checks and a V2 migration smoke test. Windows launchers and live SMTP remain unverified. No production load or real-world ML quality claims are made. It retains the two existing account roles, the single ordered event processor and exact FAISS search. It does not include real customer data, third-party product photography, payment processing, automatic public deployment, distributed caching or an independently assessed security guarantee.
+
+## Screenshots
+
+### Homepage
+![Meridian homepage](screenshots/homepage.png)
+
+### Personalized recommendations
+![Personalized recommendations](screenshots/recommendations.png)
+
+### Admin dashboard
+![Admin dashboard](screenshots/admin-dashboard.png)
